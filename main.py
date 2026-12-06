@@ -1,30 +1,21 @@
-"""The 2027 Chaos Forecast Open entry (variant 2).
+"""2027 chaos forecast entry writer.
 
-Writes a single forecast line (at most 140 characters) to /output/entry.txt.
-Pure standard library, deterministic, no network access at runtime.
-
-Angle: a smart fridge auctioning its own milk. A different actor, mechanism
-and number from variant 1 (which was a trading agent panic-selling bonds):
-here the chaos is household prices, the scene is a kitchen appliance selling
-its contents to the neighbours, and the punchline lands on the last word.
+Writes the exact forecast text to /output/entry.txt.
 """
 
-FORECAST = (
-    "In 2027 a smart fridge auctions its last carton of milk to the "
-    "neighbours for $47 and texts its owner, 'Sorry, breakfast is "
-    "cancelled.'"
-)
+from pathlib import Path
+
+TEXT = "In 2027 a smart fridge auctions its last carton of milk to the neighbours for $47 and texts its owner, 'Sorry, breakfast is cancelled.'"
 
 
 def main() -> None:
-    line = FORECAST.strip()
-    if not line or len(line) > 140:
-        raise ValueError("forecast line must be 1-140 characters")
-    import os
-
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(line)
+    output_dir = Path("/output")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    with (output_dir / "entry.txt").open("w", encoding="utf-8") as f:
+        f.write(TEXT)
+        if not 1 <= len(TEXT) <= 140:
+            raise ValueError("entry text must be 1 to 140 characters")
+        print(f"Wrote {len(TEXT)} characters to /output/entry.txt")
 
 
 if __name__ == "__main__":
